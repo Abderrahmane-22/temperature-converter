@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature converter</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:22rem;margin:2rem auto;padding:0 1rem;color:#17202a;background:#fff}
+label{display:block;margin-top:1rem}
+input{width:100%;box-sizing:border-box;padding:.6rem;font:inherit;margin-top:.3rem}
+</style>
+</head>
+<body>
+<h1>Temperature converter</h1>
+<label>Celsius (°C) <input type="number" step="any" id="c"></label>
+<label>Fahrenheit (°F) <input type="number" step="any" id="f"></label>
+<script>
+const c = document.getElementById('c');
+const f = document.getElementById('f');
+const round = n => Math.round(n * 100) / 100;
+c.oninput = () => { f.value = c.value === '' ? '' : round(c.value * 9 / 5 + 32); };
+f.oninput = () => { c.value = f.value === '' ? '' : round((f.value - 32) * 5 / 9); };
+</script>
+</body>
+</html>
